@@ -30,6 +30,8 @@ pnpm --filter api db:migrate
 pnpm --filter api-client generate
 ```
 
+`pnpm test` pela ferramenta Bash passa pelo hook `.claude/hooks/filtrar-testes.sh`: a saída mostra só as falhas e o resumo, e o código de saída é mantido. Para ver tudo, use `QDM_TESTES_COMPLETO=1 pnpm test`. O hook não cobre a ferramenta PowerShell, então rode os testes pela Bash.
+
 ## Regras de domínio que não podem quebrar
 
 1. **Preço trava no aceite.** `alocacao` copia `preco_id` e `valor_unitario_centavos` quando a QDM aceita. Mudança de preço posterior não afeta alocações comprometidas.
