@@ -1,1 +1,2 @@
-export {};
+export { ErroDominio, type CodigoErro } from './erros.js';
+export * from './valores/index.js';
