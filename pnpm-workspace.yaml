@@ -1,3 +1,11 @@
 packages:
   - apps/*
   - packages/*
+
+# Scripts de instalação dispensáveis: esbuild já vem com binário por plataforma;
+# ssh2, cpu-features e protobufjs (do Testcontainers) têm fallback em JS.
+allowBuilds:
+  cpu-features: false
+  esbuild: false
+  protobufjs: false
+  ssh2: false

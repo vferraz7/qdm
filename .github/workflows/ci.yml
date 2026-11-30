@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Histórico completo para o turbo comparar com origin/main.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Versão lida de packageManager no package.json.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # O runner já tem o daemon Docker; o Testcontainers sobe o Postgres de cada
+      # suíte por conta própria, então não há `services:`.
+      - run: pnpm turbo run lint typecheck test --filter=...[origin/main]
