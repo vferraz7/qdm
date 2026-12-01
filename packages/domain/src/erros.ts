@@ -9,7 +9,14 @@ export type CodigoErro =
   | 'LOTE_COM_COMPROMISSO'
   | 'QTD_ABAIXO_DO_COMPROMETIDO'
   | 'JANELA_NAO_TERMINOU'
-  | 'PREVISAO_INCOMPATIVEL';
+  | 'PREVISAO_INCOMPATIVEL'
+  | 'ALOCACAO_INVALIDA'
+  | 'SALDO_INSUFICIENTE'
+  | 'SEM_PRECO_VIGENTE'
+  | 'LOTE_INDISPONIVEL'
+  | 'LOTE_INCOMPATIVEL'
+  | 'CHAMADA_INCOMPATIVEL'
+  | 'QTD_ACIMA_DA_PROPOSTA';
 
 /** Erro de regra de negócio, com código estável e mensagem clara em português. */
 export class ErroDominio extends Error {
