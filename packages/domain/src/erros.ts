@@ -16,7 +16,15 @@ export type CodigoErro =
   | 'LOTE_INDISPONIVEL'
   | 'LOTE_INCOMPATIVEL'
   | 'CHAMADA_INCOMPATIVEL'
-  | 'QTD_ACIMA_DA_PROPOSTA';
+  | 'QTD_ACIMA_DA_PROPOSTA'
+  | 'RECEBIMENTO_INVALIDO'
+  | 'QTD_RECEBIDA_INVALIDA'
+  | 'MOTIVO_OBRIGATORIO'
+  | 'UNIDADE_NAO_SUPORTADA'
+  | 'SEM_REGRA_VIGENTE'
+  | 'LANCAMENTO_INVALIDO'
+  | 'SALDO_NEGATIVO'
+  | 'JA_ESTORNADO';
 
 /** Erro de regra de negócio, com código estável e mensagem clara em português. */
 export class ErroDominio extends Error {
