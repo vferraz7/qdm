@@ -87,7 +87,8 @@ chamada          id · contrato_id? · item_catalogo_id · qtd_necessaria_g · p
 conta_receber    id · contrato_id · valor_centavos · vencimento · status · recebido_em?
 conta_pagar      id · recebimento_id UNIQUE · quintal_id · valor_centavos · regra_snapshot jsonb
                  · status enum(PENDENTE, LIBERADA, PAGA) · liberada_em? · pago_em? · pago_por?
-lancamento_ajuste id · conta_pagar_id · valor_centavos (±) · motivo · criado_por
+lancamento_ajuste id · conta_pagar_id · tipo enum(ajuste, estorno) · valor_centavos (±) · motivo · criado_por
+                 · estorno_de? → lancamento_ajuste (nulo em estorno = estorno do saldo da conta)
 regra_pagamento  id · tipo enum(na_entrega, no_recebimento_contrato, parcial) · percentual? · vigente_desde
 
 aviso            id · usuario_id · tipo · titulo · corpo · link · lido_em?
@@ -98,6 +99,12 @@ idempotencia     chave PK · usuario_id · resposta jsonb · criado_em
 ```
 
 **Convenções:** dinheiro em centavos (inteiro); quantidade em gramas (inteiro); IDs UUID gerados no cliente quando offline.
+
+**Decisões de 2026-12-01 (T1.4):**
+- **Só kg no piloto.** Valor = `qtd_g × preço por kg ÷ 1000`. Produto `unidade`/`maco` não tem cálculo de pagamento (`UNIDADE_NAO_SUPORTADA`).
+- **A plataforma só registra valores entre a QDM e o quintal.** Não guarda o que a QDM recebe de órgãos ou do terceiro setor. `no_recebimento_contrato` é só o fato "a QDM recebeu deste contrato", marcado pelo Financeiro. `contrato.valor_centavos` e `conta_receber.valor_centavos` ficam para revisão na fase 4–5.
+- **Regra `parcial`:** libera `percentual`% na conferência e o resto quando a QDM recebe do contrato.
+- **Aceita pode passar do comprometido** na conferência; é paga no preço travado e não mexe no saldo do lote.
 
 **Invariantes garantidas no banco:**
 
