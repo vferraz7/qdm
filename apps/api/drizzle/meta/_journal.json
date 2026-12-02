@@ -15,6 +15,13 @@
       "when": 1796146929780,
       "tag": "0001_papel_qdm_app",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796243953090,
+      "tag": "0002_idempotencia_hash",
+      "breakpoints": true
     }
   ]
 }
