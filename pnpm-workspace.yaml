@@ -3,8 +3,11 @@ packages:
   - packages/*
 
 # Scripts de instalação dispensáveis: esbuild já vem com binário por plataforma;
-# ssh2, cpu-features e protobufjs (do Testcontainers) têm fallback em JS.
+# ssh2, cpu-features e protobufjs (do Testcontainers) têm fallback em JS;
+# @swc/core também vem com binário por plataforma; @scarf/scarf é só telemetria (swagger-ui).
 allowBuilds:
+  '@scarf/scarf': false
+  '@swc/core': false
   cpu-features: false
   esbuild: false
   protobufjs: false

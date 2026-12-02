@@ -15,6 +15,13 @@ export default tseslint.config(
     },
   },
   {
+    // Módulos do Nest são classes vazias com decorator.
+    files: ['apps/api/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-extraneous-class': ['error', { allowWithDecorator: true }],
+    },
+  },
+  {
     files: ['**/*.js', '**/*.mjs', '**/*.cjs'],
     ...tseslint.configs.disableTypeChecked,
   },
