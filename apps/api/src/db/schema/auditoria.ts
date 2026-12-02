@@ -18,11 +18,13 @@ export const eventoAuditoria = pgTable(
   (t) => [index('evento_auditoria_entidade_idx').on(t.entidade, t.entidade_id)],
 );
 
+/** Resposta já dada a uma `Idempotency-Key`. `hash_requisicao` detecta a chave reaproveitada em outra requisição. */
 export const idempotencia = pgTable('idempotencia', {
   chave: text('chave').primaryKey(),
   usuario_id: uuid('usuario_id')
     .notNull()
     .references(() => usuario.id),
+  hash_requisicao: text('hash_requisicao').notNull(),
   resposta: jsonb('resposta').notNull(),
   criado_em: criadoEm(),
 });

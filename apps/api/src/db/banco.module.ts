@@ -1,13 +1,12 @@
 import { Global, Inject, Module, type OnApplicationShutdown } from '@nestjs/common';
-import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
+import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 import { CONFIG, type Config } from '../config/config.js';
 import * as schema from './schema/index.js';
+import { DB, POOL, type Banco } from './tokens.js';
+import { TransacaoService } from './transacao.js';
 
-export const POOL = Symbol('POOL');
-export const DB = Symbol('DB');
-
-export type Banco = NodePgDatabase<typeof schema>;
+export { DB, POOL, type Banco };
 
 /**
  * Toda conexão da API age como `qdm_app` (regra 2: sem UPDATE/DELETE em `preco` e
@@ -30,8 +29,9 @@ export function criarPool(databaseUrl: string): Pool {
   providers: [
     { provide: POOL, inject: [CONFIG], useFactory: (c: Config) => criarPool(c.DATABASE_URL) },
     { provide: DB, inject: [POOL], useFactory: (pool: Pool): Banco => drizzle(pool, { schema }) },
+    TransacaoService,
   ],
-  exports: [POOL, DB],
+  exports: [POOL, DB, TransacaoService],
 })
 export class BancoModule implements OnApplicationShutdown {
   constructor(@Inject(POOL) private readonly pool: Pool) {}

@@ -1,0 +1,1 @@
+ALTER TABLE "idempotencia" ADD COLUMN "hash_requisicao" text NOT NULL;
